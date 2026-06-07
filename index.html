@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Registration Form</h2>
+
+Name:
+<input type="text" id="name">
+<p id="nameError"></p>
+
+Email:
+<input type="text" id="email">
+<p id="emailError"></p>
+
+Password:
+<input type="password" id="password">
+<p id="passwordError"></p>
+
+<button onclick="checkForm()">Submit</button>
+
+<script>
+function checkForm() {
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("passwordError").innerHTML = "";
+
+    if(name == "") {
+        document.getElementById("nameError").innerHTML = "Enter Name";
+        return;
+    }
+
+    if(email.indexOf("@") == -1) {
+        document.getElementById("emailError").innerHTML = "Invalid Email";
+        return;
+    }
+
+    if(password.length < 6) {
+        document.getElementById("passwordError").innerHTML =
+        "Password must be 6 characters";
+        return;
+    }
+
+    alert("Registration Successful");
+}
+</script>
+
+</body>
+</html>
